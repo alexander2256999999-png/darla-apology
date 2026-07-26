@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Darla ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff758c,#ff7eb3,#ffc1cc);
+overflow:hidden;
+}
+
+.box{
+width:90%;
+max-width:650px;
+background:rgba(255,255,255,.18);
+backdrop-filter:blur(12px);
+padding:30px;
+border-radius:20px;
+text-align:center;
+color:white;
+box-shadow:0 0 25px rgba(0,0,0,.2);
+animation:fadeIn 1.5s;
+}
+
+h1{
+margin-bottom:20px;
+animation:glow 2s infinite alternate;
+}
+
+p{
+font-size:18px;
+line-height:1.8;
+}
+
+button{
+margin-top:20px;
+padding:15px 35px;
+border:none;
+border-radius:40px;
+font-size:20px;
+background:white;
+color:#ff4f81;
+cursor:pointer;
+font-weight:bold;
+transition:.3s;
+animation:heartbeat 1.5s infinite;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+#message{
+display:none;
+text-align:left;
+white-space:pre-wrap;
+font-size:18px;
+margin-top:20px;
+line-height:1.8;
+}
+
+.heart{
+position:fixed;
+bottom:-30px;
+font-size:25px;
+animation:float 7s linear forwards;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0);
+opacity:1;
+}
+100%{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+
+@keyframes heartbeat{
+0%,100%{transform:scale(1);}
+50%{transform:scale(1.08);}
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px white;}
+to{text-shadow:0 0 30px white;}
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:scale(.9);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h1 id="title">❤️ A Special Message ❤️</h1>
+
+<p id="instruction">
+Someone who loves you has something to say...
+</p>
+
+<button id="btn" onclick="nextClick()">
+❤️ Click Me, Darla
+</button>
+
+<div id="message"></div>
+
+</div>
+
+<script>
+
+let click=0;
+
+const apology=`Dear Darla,
+
+I want to sincerely apologise for my behaviour.
+
+I know I hurt you, and I am truly sorry.
+
+Please know that I really care about you. You mean so much to me, and seeing you hurt because of my actions breaks my heart.
+
+I'm not asking you to forget what happened. I'm only asking you to see that I genuinely regret it.
+
+I promise to make a real effort to become a better person. I will learn from my mistakes, treat you with the love and respect you deserve, and do my best not to repeat them.
+
+Thank you for taking the time to read this.
+
+I hope, when you're ready, you'll find it in your heart to forgive me.
+
+No matter what happens, you'll always have a special place in my heart.
+
+I love you, Darla. ❤️`;
+
+function nextClick(){
+
+click++;
+
+if(click==1){
+
+document.getElementById("btn").innerHTML="💕 Click Again, My Love";
+
+document.getElementById("instruction").innerHTML="Just one more surprise awaits...";
+
+}
+
+else if(click==2){
+
+document.getElementById("btn").innerHTML="💖 One Last Click";
+
+document.getElementById("instruction").innerHTML="Always remember... I love you more than words can say. ❤️";
+
+}
+
+else{
+
+document.getElementById("btn").style.display="none";
+
+document.getElementById("instruction").style.display="none";
+
+document.getElementById("title").innerHTML="💌 My Apology";
+
+document.getElementById("message").style.display="block";
+
+typeMessage();
+
+}
+
+}
+
+function typeMessage(){
+
+let i=0;
+
+const box=document.getElementById("message");
+
+function typing(){
+
+if(i<apology.length){
+
+box.innerHTML+=apology.charAt(i);
+
+i++;
+
+setTimeout(typing,40);
+
+}else{
+
+finalAnimation();
+
+}
+
+}
+
+typing();
+
+}
+
+function finalAnimation(){
+
+const end=document.createElement("h2");
+
+end.innerHTML="<br><br>❤️ Thank you for reading. I hope you'll forgive me. ❤️";
+
+document.getElementById("message").appendChild(end);
+
+setInterval(()=>{
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML=["❤️","💖","💕","💗"][Math.floor(Math.random()*4)];
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.animationDuration=(Math.random()*3+5)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},8000);
+
+},250);
+
+}
+</script>
+
+</body>
+</html>
